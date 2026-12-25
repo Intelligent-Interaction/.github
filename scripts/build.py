@@ -101,35 +101,67 @@ def total(data, names, key):
     return sum(data[n][key] for n in names)
 
 
+VISION = (
+    "**Our vision is to build intelligence that evolves through interaction across digital and physical worlds.** "
+    "As environments change and human goals shift, agents must recognize when a plan no longer fits, "
+    "verify the effects of their actions, and carry what they learn into new situations."
+)
+
+QUESTIONS = {
+    "Lifelong Agents": "How can agents use past experience to plan, act and recover when conditions change?",
+    "World Models & Memory": "What should an agent remember to predict the consequences of its next action?",
+    "Human–AI Symbiosis": "How can people teach an agent through signals that are difficult to put into words?",
+}
+
+
 def overview(data, works, profile):
     prefix = HUB + "/tree/main/" if profile else "./"
-    lines = [MARK, "# Intelligent Interaction", "",
-        "We study how robots learn from interaction, remember what has changed and check whether their actions worked.", "",
-        f"**{len(works)} projects** &nbsp; · &nbsp; **{len(data)} repositories** &nbsp; · &nbsp; **{total(data,data,'stars'):,} stars** &nbsp; · &nbsp; **{total(data,data,'forks'):,} forks**", "",
-        ((f"[Browse project folders]({HUB})" if profile else "[Get the code](#get-the-code)") + " &nbsp; · &nbsp; ") + f"[Run a CPU demo]({WORKS['RoboTenon']['links']['Quickstart']}) &nbsp; · &nbsp; [All repositories](https://github.com/orgs/{ORG}/repositories)", ""]
+    banner = (f"https://raw.githubusercontent.com/{ORG}/.github/main/assets/dynamics.svg"
+              if profile else "assets/dynamics.svg")
+    lines = [
+        MARK, "",
+        f'<img src="{banner}" width="100%" alt="Intelligent Interaction in Dynamics — Grounding, Experience, Adaptation" />',
+        "", VISION, "",
+    ]
+    # Keep the full resource lists on project pages. Only selected links appear here.
     for area in dict.fromkeys(w["area"] for w in works.values()):
-        lines += ["## "+area, ""]
-        for folder,w in works.items():
+        lines += [f"## {area}", ""]
+        if area in QUESTIONS:
+            lines += [f"*{QUESTIONS[area]}*", ""]
+        for folder, w in works.items():
             if w["area"] != area:
                 continue
-            title = w.get("title",folder)
-            lines += [f"**[{title}]({prefix}{folder}/)** &nbsp; {w['summary']}", ""]
-            refs = [f"[{role}]({HOME}/{n})" for n,(_,role,_) in w["repos"].items()]
-            if w["links"]:
-                refs.append(links(w))
-            lines += [" · ".join(refs), ""]
-    if not profile:
-        lines += ["## Get the code", "", "Clone all projects, or initialize a single project after a regular clone.", "",
-                  "```bash", f"git clone --recurse-submodules {HUB}.git intelligent-interaction", "```", "",
-                  "For MOST alone, run `git submodule update --init -- MOST/policy MOST/simulator` from the hub root after a regular clone. Each folder documents its own dependencies.", ""]
-    lines += ["## Repository activity", "", "| Repository | Project | Stars | Forks |", "|:--|:--|--:|--:|"]
-    for folder,w in works.items():
+            title = w.get("display", w.get("title", folder))
+            urls = {role: f"{HOME}/{n}" for n, (_, role, _) in w["repos"].items()}
+            urls.update(w["links"])
+            refs = " · ".join(f"[{k}]({urls[k]})" for k in w.get("featured", urls))
+            lines += [f"- **[{title}]({prefix}{folder}/)** &nbsp; {refs}<br>", f"  {w['summary']}"]
+        lines.append("")
+
+    lines += ["---", ""]
+    if profile:
+        lines += [f"[Explore all projects]({HUB}) &nbsp; · &nbsp; [Repositories](https://github.com/orgs/{ORG}/repositories)", ""]
+    else:
+        lines += [
+            "### Get the code", "", "Clone the index with all project repositories.", "",
+            "```bash", f"git clone --recurse-submodules {HUB}.git intelligent-interaction", "```", "",
+            "For a single project, clone the index without `--recurse-submodules`, then initialize the folders you need. "
+            "For example, run `git submodule update --init -- MOST/policy MOST/simulator` from the index root.", "",
+        ]
+    lines += [
+        "<details>",
+        f"<summary>{len(works)} projects &nbsp; · &nbsp; {len(data)} repositories &nbsp; · &nbsp; "
+        f"{total(data, data, 'stars'):,} stars &nbsp; · &nbsp; {total(data, data, 'forks'):,} forks</summary>",
+        "", "| Repository | Project | Stars | Forks |", "|:--|:--|--:|--:|",
+    ]
+    for folder, w in works.items():
         for n in w["repos"]:
-            r=data[n]
-            lines.append(f"| [{n}]({HOME}/{n}) | {w.get('title',folder)} | [{r['stars']:,}]({HOME}/{n}/stargazers) | [{r['forks']:,}]({HOME}/{n}/forks) |")
-    lines += ["", "Counts sum the listed repositories. The index and externally hosted projects are excluded. GitHub Actions checks for changes daily."]
+            r = data[n]
+            lines.append(f"| [{n}]({HOME}/{n}) | {w.get('title', folder)} | "
+                         f"[{r['stars']:,}]({HOME}/{n}/stargazers) | [{r['forks']:,}]({HOME}/{n}/forks) |")
+    lines += ["", "Updated daily from the public project repositories listed above.", "", "</details>"]
     if not profile:
-        lines += ["", "[Maintainer guide](scripts/README.md) · [Organization]("+HOME+")"]
+        lines += ["", f"[Maintainer guide](scripts/README.md) · [Organization]({HOME})"]
     return "\n".join(lines) + "\n"
 
 
