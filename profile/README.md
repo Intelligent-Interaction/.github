@@ -21,6 +21,8 @@
 
 *What should an agent remember to predict the consequences of its next action?*
 
+- **[A²-JEPA](https://github.com/Intelligent-Interaction/.github/tree/main/A2-JEPA/)** &nbsp; [Paper](https://arxiv.org/abs/2612.28528) · [Project](https://jinnnn.dev/a2-jepa/) · [Code](https://github.com/lijin686686/a2-jepa)<br>
+  Action excitation and inverse dynamics help JEPA world models predict how different actions change the same scene.
 - **[MOST](https://github.com/Intelligent-Interaction/.github/tree/main/MOST/)** &nbsp; [Paper](https://arxiv.org/abs/2611.00734) · [Project](https://most-vla.github.io/) · [Policy](https://github.com/Intelligent-Interaction/MOST-vla) · [Simulator](https://github.com/Intelligent-Interaction/MOST-RoboCasa)<br>
   A vision-language-action policy tracks object states and task progress during long-horizon manipulation.
 
@@ -36,7 +38,7 @@
 [Explore all projects](https://github.com/Intelligent-Interaction/.github) &nbsp; · &nbsp; [Repositories](https://github.com/orgs/Intelligent-Interaction/repositories)
 
 <details>
-<summary>6 projects &nbsp; · &nbsp; 8 repositories &nbsp; · &nbsp; 14 stars &nbsp; · &nbsp; 0 forks</summary>
+<summary>7 projects &nbsp; · &nbsp; 8 repositories &nbsp; · &nbsp; 14 stars &nbsp; · &nbsp; 0 forks</summary>
 
 | Repository | Project | Stars | Forks |
 |:--|:--|--:|--:|
