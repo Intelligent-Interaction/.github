@@ -1,0 +1,50 @@
+{
+  "CausGround": {
+    "branch": "main",
+    "forks": 0,
+    "sha": "c597a9025d431020acce86ceba9621f1b84987dd",
+    "stars": 5
+  },
+  "HEPTA": {
+    "branch": "main",
+    "forks": 0,
+    "sha": "7700ef10e023c61a6919f1404be3b6b4015c4572",
+    "stars": 0
+  },
+  "MOST-RoboCasa": {
+    "branch": "main",
+    "forks": 0,
+    "sha": "3460f32bda3aba06f452ad4a9d3c599fe0e8243c",
+    "stars": 1
+  },
+  "MOST-vla": {
+    "branch": "main",
+    "forks": 0,
+    "sha": "b2966d42342dc844002bf977e9b4616b5ec668d7",
+    "stars": 1
+  },
+  "RoboTenon": {
+    "branch": "main",
+    "forks": 0,
+    "sha": "53d023b75402a572e03cd712a700f0c8ed0ca5ff",
+    "stars": 7
+  },
+  "SWITCH-Diamond": {
+    "branch": "main",
+    "forks": 0,
+    "sha": "d9b38275b94261e645c7bbcc24bd145c98e80f31",
+    "stars": 0
+  },
+  "SWITCH-website": {
+    "branch": "main",
+    "forks": 0,
+    "sha": "21d2c698db3ee50ef5d56113a0e47a87ecb1759c",
+    "stars": 0
+  },
+  "lerobot_piper": {
+    "branch": "dev",
+    "forks": 0,
+    "sha": "fb5bf97d27d38a5b462e0691de112794206f1308",
+    "stars": 0
+  }
+}
