@@ -37,16 +37,16 @@
 
 ### Get the code
 
-Clone the index with all organization-hosted project repositories. Each externally hosted project links to its source.
+Clone the flagship repository with its project submodules, or open a project folder for setup instructions. A²-JEPA links to its external code repository.
 
 ```bash
-git clone --recurse-submodules https://github.com/Intelligent-Interaction/.github.git intelligent-interaction
+git clone --recurse-submodules https://github.com/Intelligent-Interaction/Intelligent-Interaction.git intelligent-interaction
 ```
 
-For a single project, clone the index without `--recurse-submodules`, then initialize the folders you need. For example, run `git submodule update --init -- MOST/policy MOST/simulator` from the index root.
+For a single project, clone without `--recurse-submodules`, then initialize the folders you need. For example, run `git submodule update --init -- MOST/policy MOST/simulator` from the repository root.
 
 <details>
-<summary>7 projects &nbsp; · &nbsp; 8 repositories &nbsp; · &nbsp; 14 stars &nbsp; · &nbsp; 0 forks</summary>
+<summary>7 projects &nbsp; · &nbsp; 8 source repositories &nbsp; · &nbsp; 14 stars &nbsp; · &nbsp; 0 forks</summary>
 
 | Repository | Project | Stars | Forks |
 |:--|:--|--:|--:|
@@ -59,8 +59,8 @@ For a single project, clone the index without `--recurse-submodules`, then initi
 | [MOST-RoboCasa](https://github.com/Intelligent-Interaction/MOST-RoboCasa) | MOST | [1](https://github.com/Intelligent-Interaction/MOST-RoboCasa/stargazers) | [0](https://github.com/Intelligent-Interaction/MOST-RoboCasa/forks) |
 | [lerobot_piper](https://github.com/Intelligent-Interaction/lerobot_piper) | PiPER | [0](https://github.com/Intelligent-Interaction/lerobot_piper/stargazers) | [0](https://github.com/Intelligent-Interaction/lerobot_piper/forks) |
 
-Updated daily from the public project repositories listed above.
+These totals cover the source repositories listed above. The flagship repository and external projects have separate GitHub counts.
 
 </details>
 
-[Maintainer guide](scripts/README.md) · [Organization](https://github.com/Intelligent-Interaction)
+[Maintainer guide](https://github.com/Intelligent-Interaction/.github/blob/main/scripts/README.md) · [Organization](https://github.com/Intelligent-Interaction)
