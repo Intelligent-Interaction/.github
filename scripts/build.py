@@ -143,7 +143,7 @@ def overview(data, works, profile):
         lines += [f"[Explore all projects]({HUB}) &nbsp; · &nbsp; [Repositories](https://github.com/orgs/{ORG}/repositories)", ""]
     else:
         lines += [
-            "### Get the code", "", "Clone the index with all project repositories.", "",
+            "### Get the code", "", "Clone the index with all organization-hosted project repositories. Each externally hosted project links to its source.", "",
             "```bash", f"git clone --recurse-submodules {HUB}.git intelligent-interaction", "```", "",
             "For a single project, clone the index without `--recurse-submodules`, then initialize the folders you need. "
             "For example, run `git submodule update --init -- MOST/policy MOST/simulator` from the index root.", "",
@@ -174,7 +174,8 @@ def generate(data):
         lines=[MARK, f"[← Intelligent Interaction]({back}README.md)","", "# "+w.get("title",folder),"", w["intro"],""]
         if links(w):
             lines += [links(w),""]
-        lines += ["## Project files", "", "| Folder | Contents | Source | Revision |", "|:--|:--|:--|:--|"]
+        if w["repos"]:
+            lines += ["## Project files", "", "| Folder | Contents | Source | Revision |", "|:--|:--|:--|:--|"]
         for n,(sub,_,desc) in w["repos"].items():
             path = folder+"/"+sub
             sha = data[n]["sha"]
