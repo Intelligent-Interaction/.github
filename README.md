@@ -4,6 +4,20 @@
 
 **Our vision is to build intelligence that evolves through interaction across digital and physical worlds.** As environments change and human goals shift, agents must recognize when a plan no longer fits, verify the effects of their actions, and carry what they learn into new situations.
 
+## Release timeline
+
+| Date | Project | Milestone |
+|:--|:--|:--|
+| 2026-12-25 | **[HEPTA](./HEPTA/)** | [Week 01 project site](https://intelligent-interaction.github.io/HEPTA/) |
+| 2026-12-17 | **[A²-JEPA](./A2-JEPA/)** | [arXiv preprint](https://arxiv.org/abs/2612.28528) |
+| 2026-12-09 | **[SWITCH](./SWITCH/)** | [Diamond curation protocol](https://github.com/Intelligent-Interaction/SWITCH-Diamond/commit/a41224f347367322ad2b6034bfaef208600d983d) |
+| 2026-11-19 | **[RoboTenon](./RoboTenon/)** | [First public code release](https://github.com/Intelligent-Interaction/RoboTenon/commit/21ca7d24242132fd4462aca51c287f8d52013d10) |
+| 2026-10-31 | **[MOST](./MOST/)** | [arXiv preprint](https://arxiv.org/abs/2611.00734) |
+| 2026-10-21 | **[CausGround](./CausGround/)** | [arXiv preprint](https://arxiv.org/abs/2610.29702) |
+| 2026-10 | **[SWITCH](./SWITCH/)** | [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1127/) |
+| 2026-09-29 | **[EEG-RLHF on PiPER](./PiPER/)** | [EEG-RLHF integration](https://github.com/Intelligent-Interaction/lerobot_piper/commit/0e07fd96f874aad5ec273c464d868de66960c2ef) |
+| 2025-11-20 | **[SWITCH](./SWITCH/)** | [arXiv preprint](https://arxiv.org/abs/2511.17649) |
+
 ## Lifelong Agents
 
 *How can agents use past experience to plan, act and recover when conditions change?*
@@ -45,22 +59,6 @@ git clone --recurse-submodules https://github.com/Intelligent-Interaction/Intell
 
 For a single project, clone without `--recurse-submodules`, then initialize the folders you need. For example, run `git submodule update --init -- MOST/policy MOST/simulator` from the repository root.
 
-<details>
-<summary>7 projects &nbsp; · &nbsp; 8 source repositories &nbsp; · &nbsp; 15 stars &nbsp; · &nbsp; 0 forks</summary>
-
-| Repository | Project | Stars | Forks |
-|:--|:--|--:|--:|
-| [RoboTenon](https://github.com/Intelligent-Interaction/RoboTenon) | RoboTenon | [7](https://github.com/Intelligent-Interaction/RoboTenon/stargazers) | [0](https://github.com/Intelligent-Interaction/RoboTenon/forks) |
-| [CausGround](https://github.com/Intelligent-Interaction/CausGround) | CausGround | [5](https://github.com/Intelligent-Interaction/CausGround/stargazers) | [0](https://github.com/Intelligent-Interaction/CausGround/forks) |
-| [HEPTA](https://github.com/Intelligent-Interaction/HEPTA) | HEPTA | [1](https://github.com/Intelligent-Interaction/HEPTA/stargazers) | [0](https://github.com/Intelligent-Interaction/HEPTA/forks) |
-| [SWITCH-website](https://github.com/Intelligent-Interaction/SWITCH-website) | SWITCH | [0](https://github.com/Intelligent-Interaction/SWITCH-website/stargazers) | [0](https://github.com/Intelligent-Interaction/SWITCH-website/forks) |
-| [SWITCH-Diamond](https://github.com/Intelligent-Interaction/SWITCH-Diamond) | SWITCH | [0](https://github.com/Intelligent-Interaction/SWITCH-Diamond/stargazers) | [0](https://github.com/Intelligent-Interaction/SWITCH-Diamond/forks) |
-| [MOST-vla](https://github.com/Intelligent-Interaction/MOST-vla) | MOST | [1](https://github.com/Intelligent-Interaction/MOST-vla/stargazers) | [0](https://github.com/Intelligent-Interaction/MOST-vla/forks) |
-| [MOST-RoboCasa](https://github.com/Intelligent-Interaction/MOST-RoboCasa) | MOST | [1](https://github.com/Intelligent-Interaction/MOST-RoboCasa/stargazers) | [0](https://github.com/Intelligent-Interaction/MOST-RoboCasa/forks) |
-| [lerobot_piper](https://github.com/Intelligent-Interaction/lerobot_piper) | PiPER | [0](https://github.com/Intelligent-Interaction/lerobot_piper/stargazers) | [0](https://github.com/Intelligent-Interaction/lerobot_piper/forks) |
-
-These totals cover the source repositories listed above. The flagship repository and external projects have separate GitHub counts.
-
-</details>
+<sub>Across 8 source repositories · 15 stars · 0 forks</sub>
 
 [Maintainer guide](https://github.com/Intelligent-Interaction/.github/blob/main/scripts/README.md) · [Organization](https://github.com/Intelligent-Interaction)
