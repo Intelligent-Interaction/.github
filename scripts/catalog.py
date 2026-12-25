@@ -81,6 +81,23 @@ node scripts/preview.mjs
 The original SWITCH code lives in BAAI-Agents. Its GitHub counts are excluded from this index.""",
         "related": "[CausGround](../CausGround/) uses SWITCH to test whether learned action preconditions and effects help a model reason about physical controls."
     },
+    "A2-JEPA": {
+        "title": "A²-JEPA",
+        "area": "World Models & Memory",
+        "summary": "Action excitation and inverse dynamics help JEPA world models predict how different actions change the same scene.",
+        "featured": ["Paper", "Project", "Code"],
+        "intro": "If every demonstration shows a drawer opening, how can a robot learn to close it? A²-JEPA varies expert actions during data collection, then trains an inverse dynamics head to infer the executed action from consecutive latent states. At test time, the world model uses the original planner without the inverse dynamics head.",
+        "repos": {},
+        "links": {
+            "Paper": "https://arxiv.org/abs/2612.28528",
+            "Project": "https://jinnnn.dev/a2-jepa/",
+            "Code": "https://github.com/lijin686686/a2-jepa",
+        },
+        "guide": """Watch the drawer example on the project page, then follow the [evaluation guide](https://github.com/lijin686686/a2-jepa#evaluate-the-released-weights) to test a [released checkpoint](https://huggingface.co/lj24/a2-jepa).
+
+Across seven simulated Meta-World tasks and five training seeds, average planning success on goals outside the expert trajectories rose from **23.9%** with expert demonstrations to **71.9%** with action excitation and inverse dynamics.""",
+        "related": "[MOST](../MOST/) tracks what has already changed during a task. A²-JEPA predicts what could change under different actions."
+    },
     "MOST": {
         "area": "World Models & Memory",
         "summary": "A vision-language-action policy tracks object states and task progress during long-horizon manipulation.",
