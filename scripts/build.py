@@ -129,11 +129,36 @@ def organization_profile():
     ])
 
 
+# Use arXiv v1 dates, the publication month listed by the venue, or a
+# documented project milestone. Repository creation dates can be misleading.
+RELEASES = [
+    ("2026-12-25", "HEPTA", "Week 01 project site", WORKS["HEPTA"]["links"]["Project"]),
+    ("2026-12-17", "A2-JEPA", "arXiv preprint", WORKS["A2-JEPA"]["links"]["Paper"]),
+    ("2026-12-09", "SWITCH", "Diamond curation protocol", f"{HOME}/SWITCH-Diamond/commit/a41224f347367322ad2b6034bfaef208600d983d"),
+    ("2026-11-19", "RoboTenon", "First public code release", f"{HOME}/RoboTenon/commit/21ca7d24242132fd4462aca51c287f8d52013d10"),
+    ("2026-10-31", "MOST", "arXiv preprint", WORKS["MOST"]["links"]["Paper"]),
+    ("2026-10-21", "CausGround", "arXiv preprint", WORKS["CausGround"]["links"]["Paper"]),
+    ("2026-10", "SWITCH", "Findings of EMNLP 2026", WORKS["SWITCH"]["links"]["Paper"]),
+    ("2026-09-29", "PiPER", "EEG-RLHF integration", f"{HOME}/lerobot_piper/commit/0e07fd96f874aad5ec273c464d868de66960c2ef"),
+    ("2025-11-20", "SWITCH", "arXiv preprint", "https://arxiv.org/abs/2511.17649"),
+]
+
+
+def timeline(works):
+    lines = ["## Release timeline", "", "| Date | Project | Milestone |", "|:--|:--|:--|"]
+    for date, folder, label, url in sorted(RELEASES, reverse=True):
+        work = works[folder]
+        name = work.get("display", work.get("title", folder))
+        lines.append(f"| {date} | **[{name}](./{folder}/)** | [{label}]({url}) |")
+    return lines + [""]
+
+
 def overview(data, works):
     lines = [
         MARK, "", banner("assets/dynamics.svg"), "",
         f"**{VISION}** {VISION_DETAIL}", "",
     ]
+    lines += timeline(works)
     # Keep the full resource lists on project pages. Only selected links appear here.
     for area in dict.fromkeys(w["area"] for w in works.values()):
         lines += [f"## {area}", ""]
@@ -156,18 +181,8 @@ def overview(data, works):
         "For a single project, clone without `--recurse-submodules`, then initialize the folders you need. "
         "For example, run `git submodule update --init -- MOST/policy MOST/simulator` from the repository root.", "",
     ]
-    lines += [
-        "<details>",
-        f"<summary>{len(works)} projects &nbsp; · &nbsp; {len(data)} source repositories &nbsp; · &nbsp; "
-        f"{total(data, data, 'stars'):,} stars &nbsp; · &nbsp; {total(data, data, 'forks'):,} forks</summary>",
-        "", "| Repository | Project | Stars | Forks |", "|:--|:--|--:|--:|",
-    ]
-    for folder, w in works.items():
-        for n in w["repos"]:
-            r = data[n]
-            lines.append(f"| [{n}]({HOME}/{n}) | {w.get('title', folder)} | "
-                         f"[{r['stars']:,}]({HOME}/{n}/stargazers) | [{r['forks']:,}]({HOME}/{n}/forks) |")
-    lines += ["", "These totals cover the source repositories listed above. The flagship repository and external projects have separate GitHub counts.", "", "</details>"]
+    lines.append(f"<sub>Across {len(data)} source repositories · {total(data, data, 'stars'):,} stars · "
+                 f"{total(data, data, 'forks'):,} forks</sub>")
     lines += ["", f"[Maintainer guide]({HOME}/.github/blob/main/scripts/README.md) · [Organization]({HOME})"]
     return "\n".join(lines) + "\n"
 
