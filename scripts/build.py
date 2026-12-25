@@ -101,8 +101,8 @@ def total(data, names, key):
     return sum(data[n][key] for n in names)
 
 
-VISION = (
-    "**Our vision is to build intelligence that evolves through interaction across digital and physical worlds.** "
+VISION = "Our vision is to build intelligence that evolves through interaction across digital and physical worlds."
+VISION_DETAIL = (
     "As environments change and human goals shift, agents must recognize when a plan no longer fits, "
     "verify the effects of their actions, and carry what they learn into new situations."
 )
@@ -114,18 +114,26 @@ QUESTIONS = {
 }
 
 
-def overview(data, works, profile):
-    prefix = HUB + "/tree/main/" if profile else "./"
-    banner = (f"https://raw.githubusercontent.com/{ORG}/.github/main/assets/dynamics.svg"
-              if profile else "assets/dynamics.svg")
-    lines = [
+def banner(src):
+    return f'<img src="{src}" width="100%" alt="Intelligent Interaction in Dynamics — Grounding, Experience, Adaptation" />'
+
+
+def organization_profile():
+    areas = " &nbsp; · &nbsp; ".join(area.replace("&", "&amp;") for area in QUESTIONS)
+    return "\n".join([
         MARK, "",
-        f'<img src="{banner}" width="100%" alt="Intelligent Interaction in Dynamics — Grounding, Experience, Adaptation" />',
-        "", VISION, "",
+        banner(f"https://raw.githubusercontent.com/{ORG}/.github/main/assets/dynamics.svg"), "",
+        f'<p align="center">{VISION}</p>', "",
+        f'<p align="center"><strong>{areas}</strong></p>', "",
+        f'<h3 align="center"><a href="{HUB}">Explore the flagship repository →</a></h3>', "",
+    ])
+
+
+def overview(data, works):
+    lines = [
+        MARK, "", banner("assets/dynamics.svg"), "",
+        f"**{VISION}** {VISION_DETAIL}", "",
     ]
-    if profile:
-        lines += [f"**[Explore the research repository →]({HUB})** &nbsp; · &nbsp; "
-                  f"[Get the code]({HUB}#get-the-code)", ""]
     # Keep the full resource lists on project pages. Only selected links appear here.
     for area in dict.fromkeys(w["area"] for w in works.values()):
         lines += [f"## {area}", ""]
@@ -138,17 +146,16 @@ def overview(data, works, profile):
             urls = {role: f"{HOME}/{n}" for n, (_, role, _) in w["repos"].items()}
             urls.update(w["links"])
             refs = " · ".join(f"[{k}]({urls[k]})" for k in w.get("featured", urls))
-            lines += [f"- **[{title}]({prefix}{folder}/)** &nbsp; {refs}<br>", f"  {w['summary']}"]
+            lines += [f"- **[{title}](./{folder}/)** &nbsp; {refs}<br>", f"  {w['summary']}"]
         lines.append("")
 
     lines += ["---", ""]
-    if not profile:
-        lines += [
-            "### Get the code", "", "Clone the flagship repository with its project submodules, or open a project folder for setup instructions. A²-JEPA links to its external code repository.", "",
-            "```bash", f"git clone --recurse-submodules {HUB}.git intelligent-interaction", "```", "",
-            "For a single project, clone without `--recurse-submodules`, then initialize the folders you need. "
-            "For example, run `git submodule update --init -- MOST/policy MOST/simulator` from the repository root.", "",
-        ]
+    lines += [
+        "### Get the code", "", "Clone the flagship repository with its project submodules, or open a project folder for setup instructions. A²-JEPA links to its external code repository.", "",
+        "```bash", f"git clone --recurse-submodules {HUB}.git intelligent-interaction", "```", "",
+        "For a single project, clone without `--recurse-submodules`, then initialize the folders you need. "
+        "For example, run `git submodule update --init -- MOST/policy MOST/simulator` from the repository root.", "",
+    ]
     lines += [
         "<details>",
         f"<summary>{len(works)} projects &nbsp; · &nbsp; {len(data)} source repositories &nbsp; · &nbsp; "
@@ -161,14 +168,13 @@ def overview(data, works, profile):
             lines.append(f"| [{n}]({HOME}/{n}) | {w.get('title', folder)} | "
                          f"[{r['stars']:,}]({HOME}/{n}/stargazers) | [{r['forks']:,}]({HOME}/{n}/forks) |")
     lines += ["", "These totals cover the source repositories listed above. The flagship repository and external projects have separate GitHub counts.", "", "</details>"]
-    if not profile:
-        lines += ["", f"[Maintainer guide]({HOME}/.github/blob/main/scripts/README.md) · [Organization]({HOME})"]
+    lines += ["", f"[Maintainer guide]({HOME}/.github/blob/main/scripts/README.md) · [Organization]({HOME})"]
     return "\n".join(lines) + "\n"
 
 
 def generate(data):
     works = projects(data)
-    files = {"README.md": overview(data,works,False), "profile/README.md": overview(data,works,True)}
+    files = {"README.md": overview(data, works), "profile/README.md": organization_profile()}
     modules, pins = [], {}
     for folder,w in works.items():
         back = "../" * len(folder.split("/"))
