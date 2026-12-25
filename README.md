@@ -7,35 +7,35 @@ We study how robots learn from interaction, remember what has changed and check 
 
 [Get the code](#get-the-code) &nbsp; · &nbsp; [Run a CPU demo](https://github.com/Intelligent-Interaction/RoboTenon/blob/main/docs/quickstart.md) &nbsp; · &nbsp; [All repositories](https://github.com/orgs/Intelligent-Interaction/repositories)
 
-## Interaction benchmarks
+## Lifelong Agents
 
-**[HEPTA](./HEPTA/)** &nbsp; Can a robot remember requests and adapt its plans over an entire week at home?
-
-[Website source](https://github.com/Intelligent-Interaction/HEPTA) · [Project](https://intelligent-interaction.github.io/HEPTA/)
-
-**[SWITCH](./SWITCH/)** &nbsp; Can a model tell whether pressing a button had the intended effect? Diamond is a planned 300-question subset.
-
-[Website source](https://github.com/Intelligent-Interaction/SWITCH-website) · [Diamond](https://github.com/Intelligent-Interaction/SWITCH-Diamond) · [Paper](https://aclanthology.org/2026.findings-emnlp.1127/) · [Data](https://huggingface.co/datasets/BAAI-Agents/SWITCH) · [Project](https://switch-tci-world.poisedbead8.chatgpt.site) · [Evaluation](https://github.com/BAAI-Agents/SWITCH)
-
-## Planning and memory
-
-**[CausGround](./CausGround/)** &nbsp; Learn when an action can succeed and what it changes, then use that knowledge to plan.
-
-[Code](https://github.com/Intelligent-Interaction/CausGround) · [Paper](https://arxiv.org/abs/2610.29702) · [Data](https://huggingface.co/datasets/YijunShen/CausGround) · [Project](https://causground.github.io/)
-
-**[MOST](./MOST/)** &nbsp; Track changes to objects and task progress inside a robot policy during mobile manipulation.
-
-[Policy](https://github.com/Intelligent-Interaction/MOST-vla) · [Simulator](https://github.com/Intelligent-Interaction/MOST-RoboCasa) · [Paper](https://arxiv.org/abs/2611.00734) · [Data](https://huggingface.co/datasets/diqihe666/robocasa_long) · [Project](https://most-vla.github.io/)
-
-## Robot systems
-
-**[RoboTenon](./RoboTenon/)** &nbsp; Compare a policy alone with the same policy using a planner and a verifier.
+**[RoboTenon](./RoboTenon/)** &nbsp; A modular runtime for comparing robot policies, planners and verifiers on the same tasks.
 
 [Code](https://github.com/Intelligent-Interaction/RoboTenon) · [Quickstart](https://github.com/Intelligent-Interaction/RoboTenon/blob/main/docs/quickstart.md) · [Architecture](https://github.com/Intelligent-Interaction/RoboTenon/blob/main/docs/architecture.md) · [中文](https://github.com/Intelligent-Interaction/RoboTenon/blob/main/README.zh-CN.md)
 
-**[PiPER](./PiPER/)** &nbsp; Collect synchronized demonstrations and fine-tune π0.5 for two AgileX PiPER arms.
+**[CausGround](./CausGround/)** &nbsp; Causal graphs capture when actions can succeed and what they change, helping agents plan in new settings.
 
-[Code](https://github.com/Intelligent-Interaction/lerobot_piper) · [Examples](https://github.com/Intelligent-Interaction/lerobot_piper/tree/dev/examples/piper) · [Training](https://github.com/Intelligent-Interaction/lerobot_piper/tree/dev/scripts/train_piper)
+[Code](https://github.com/Intelligent-Interaction/CausGround) · [Paper](https://arxiv.org/abs/2610.29702) · [Data](https://huggingface.co/datasets/YijunShen/CausGround) · [Project](https://causground.github.io/)
+
+**[HEPTA](./HEPTA/)** &nbsp; A week-long household scenario tests how a robot remembers requests and adapts as routines change.
+
+[Website source](https://github.com/Intelligent-Interaction/HEPTA) · [Project](https://intelligent-interaction.github.io/HEPTA/)
+
+**[SWITCH](./SWITCH/)** &nbsp; A video benchmark for reasoning about physical controls, predicting outcomes and detecting errors.
+
+[Website source](https://github.com/Intelligent-Interaction/SWITCH-website) · [Diamond](https://github.com/Intelligent-Interaction/SWITCH-Diamond) · [Paper](https://aclanthology.org/2026.findings-emnlp.1127/) · [Data](https://huggingface.co/datasets/BAAI-Agents/SWITCH) · [Project](https://switch-tci-world.poisedbead8.chatgpt.site) · [Evaluation](https://github.com/BAAI-Agents/SWITCH)
+
+## World Models & Memory
+
+**[MOST](./MOST/)** &nbsp; A vision-language-action policy tracks object states and task progress during long-horizon manipulation.
+
+[Policy](https://github.com/Intelligent-Interaction/MOST-vla) · [Simulator](https://github.com/Intelligent-Interaction/MOST-RoboCasa) · [Paper](https://arxiv.org/abs/2611.00734) · [Data](https://huggingface.co/datasets/diqihe666/robocasa_long) · [Project](https://most-vla.github.io/)
+
+## Human–AI Symbiosis
+
+**[PiPER](./PiPER/)** &nbsp; Brain signals help train a reward model from human preferences. The robot needs no EEG input at deployment.
+
+[Code](https://github.com/Intelligent-Interaction/lerobot_piper) · [Method](https://github.com/Intelligent-Interaction/lerobot_piper/blob/dev/docs/source/eeg_rlhf.mdx) · [Examples](https://github.com/Intelligent-Interaction/lerobot_piper/tree/dev/examples/piper) · [Training](https://github.com/Intelligent-Interaction/lerobot_piper/tree/dev/scripts/train_piper)
 
 ## Get the code
 
@@ -51,13 +51,13 @@ For MOST alone, run `git submodule update --init -- MOST/policy MOST/simulator` 
 
 | Repository | Project | Stars | Forks |
 |:--|:--|--:|--:|
+| [RoboTenon](https://github.com/Intelligent-Interaction/RoboTenon) | RoboTenon | [7](https://github.com/Intelligent-Interaction/RoboTenon/stargazers) | [0](https://github.com/Intelligent-Interaction/RoboTenon/forks) |
+| [CausGround](https://github.com/Intelligent-Interaction/CausGround) | CausGround | [5](https://github.com/Intelligent-Interaction/CausGround/stargazers) | [0](https://github.com/Intelligent-Interaction/CausGround/forks) |
 | [HEPTA](https://github.com/Intelligent-Interaction/HEPTA) | HEPTA | [0](https://github.com/Intelligent-Interaction/HEPTA/stargazers) | [0](https://github.com/Intelligent-Interaction/HEPTA/forks) |
 | [SWITCH-website](https://github.com/Intelligent-Interaction/SWITCH-website) | SWITCH | [0](https://github.com/Intelligent-Interaction/SWITCH-website/stargazers) | [0](https://github.com/Intelligent-Interaction/SWITCH-website/forks) |
 | [SWITCH-Diamond](https://github.com/Intelligent-Interaction/SWITCH-Diamond) | SWITCH | [0](https://github.com/Intelligent-Interaction/SWITCH-Diamond/stargazers) | [0](https://github.com/Intelligent-Interaction/SWITCH-Diamond/forks) |
-| [CausGround](https://github.com/Intelligent-Interaction/CausGround) | CausGround | [5](https://github.com/Intelligent-Interaction/CausGround/stargazers) | [0](https://github.com/Intelligent-Interaction/CausGround/forks) |
 | [MOST-vla](https://github.com/Intelligent-Interaction/MOST-vla) | MOST | [1](https://github.com/Intelligent-Interaction/MOST-vla/stargazers) | [0](https://github.com/Intelligent-Interaction/MOST-vla/forks) |
 | [MOST-RoboCasa](https://github.com/Intelligent-Interaction/MOST-RoboCasa) | MOST | [1](https://github.com/Intelligent-Interaction/MOST-RoboCasa/stargazers) | [0](https://github.com/Intelligent-Interaction/MOST-RoboCasa/forks) |
-| [RoboTenon](https://github.com/Intelligent-Interaction/RoboTenon) | RoboTenon | [7](https://github.com/Intelligent-Interaction/RoboTenon/stargazers) | [0](https://github.com/Intelligent-Interaction/RoboTenon/forks) |
 | [lerobot_piper](https://github.com/Intelligent-Interaction/lerobot_piper) | PiPER | [0](https://github.com/Intelligent-Interaction/lerobot_piper/stargazers) | [0](https://github.com/Intelligent-Interaction/lerobot_piper/forks) |
 
 Counts sum the listed repositories. The index and externally hosted projects are excluded. GitHub Actions checks for changes daily.

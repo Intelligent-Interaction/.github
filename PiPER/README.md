@@ -3,9 +3,9 @@
 
 # PiPER
 
-The PiPER adaptation of LeRobot connects three RealSense cameras to a dual-arm data pipeline. It covers collection, dataset conversion, fine-tuning, inference and optional experiments with EEG feedback.
+Our PiPER experiments study how human feedback can guide a dual-arm robot. In the EEG-RLHF training pipeline, paired trajectories and EEG responses help train a reward model. The policy can then learn from the reward model and run without an EEG sensor. The repository also includes synchronized data collection, dataset conversion and π0.5 fine-tuning.
 
-[Examples](https://github.com/Intelligent-Interaction/lerobot_piper/tree/dev/examples/piper) · [Training](https://github.com/Intelligent-Interaction/lerobot_piper/tree/dev/scripts/train_piper)
+[Method](https://github.com/Intelligent-Interaction/lerobot_piper/blob/dev/docs/source/eeg_rlhf.mdx) · [Examples](https://github.com/Intelligent-Interaction/lerobot_piper/tree/dev/examples/piper) · [Training](https://github.com/Intelligent-Interaction/lerobot_piper/tree/dev/scripts/train_piper)
 
 ## Project files
 
