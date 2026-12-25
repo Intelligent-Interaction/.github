@@ -2,55 +2,8 @@
 
 <img src="https://raw.githubusercontent.com/Intelligent-Interaction/.github/main/assets/dynamics.svg" width="100%" alt="Intelligent Interaction in Dynamics — Grounding, Experience, Adaptation" />
 
-**Our vision is to build intelligence that evolves through interaction across digital and physical worlds.** As environments change and human goals shift, agents must recognize when a plan no longer fits, verify the effects of their actions, and carry what they learn into new situations.
+<p align="center">Our vision is to build intelligence that evolves through interaction across digital and physical worlds.</p>
 
-**[Explore the research repository →](https://github.com/Intelligent-Interaction/Intelligent-Interaction)** &nbsp; · &nbsp; [Get the code](https://github.com/Intelligent-Interaction/Intelligent-Interaction#get-the-code)
+<p align="center"><strong>Lifelong Agents &nbsp; · &nbsp; World Models &amp; Memory &nbsp; · &nbsp; Human–AI Symbiosis</strong></p>
 
-## Lifelong Agents
-
-*How can agents use past experience to plan, act and recover when conditions change?*
-
-- **[RoboTenon](https://github.com/Intelligent-Interaction/Intelligent-Interaction/tree/main/RoboTenon/)** &nbsp; [Quickstart](https://github.com/Intelligent-Interaction/RoboTenon/blob/main/docs/quickstart.md) · [Architecture](https://github.com/Intelligent-Interaction/RoboTenon/blob/main/docs/architecture.md)<br>
-  A modular runtime for comparing robot policies, planners and verifiers on the same tasks.
-- **[CausGround](https://github.com/Intelligent-Interaction/Intelligent-Interaction/tree/main/CausGround/)** &nbsp; [Paper](https://arxiv.org/abs/2610.29702) · [Project](https://causground.github.io/) · [Data](https://huggingface.co/datasets/YijunShen/CausGround)<br>
-  Causal graphs capture when actions can succeed and what they change, helping agents plan in new settings.
-- **[HEPTA](https://github.com/Intelligent-Interaction/Intelligent-Interaction/tree/main/HEPTA/)** &nbsp; [Project](https://intelligent-interaction.github.io/HEPTA/)<br>
-  A week-long household scenario tests how a robot remembers requests and adapts as routines change.
-- **[SWITCH](https://github.com/Intelligent-Interaction/Intelligent-Interaction/tree/main/SWITCH/)** &nbsp; [Paper](https://aclanthology.org/2026.findings-emnlp.1127/) · [Data](https://huggingface.co/datasets/BAAI-Agents/SWITCH) · [Diamond](https://github.com/Intelligent-Interaction/SWITCH-Diamond)<br>
-  A video benchmark for reasoning about physical controls, predicting outcomes and detecting errors.
-
-## World Models & Memory
-
-*What should an agent remember to predict the consequences of its next action?*
-
-- **[A²-JEPA](https://github.com/Intelligent-Interaction/Intelligent-Interaction/tree/main/A2-JEPA/)** &nbsp; [Paper](https://arxiv.org/abs/2612.28528) · [Project](https://jinnnn.dev/a2-jepa/) · [Code](https://github.com/lijin686686/a2-jepa)<br>
-  Action excitation and inverse dynamics help JEPA world models predict how different actions change the same scene.
-- **[MOST](https://github.com/Intelligent-Interaction/Intelligent-Interaction/tree/main/MOST/)** &nbsp; [Paper](https://arxiv.org/abs/2611.00734) · [Project](https://most-vla.github.io/) · [Policy](https://github.com/Intelligent-Interaction/MOST-vla) · [Simulator](https://github.com/Intelligent-Interaction/MOST-RoboCasa)<br>
-  A vision-language-action policy tracks object states and task progress during long-horizon manipulation.
-
-## Human–AI Symbiosis
-
-*How can people teach an agent through signals that are difficult to put into words?*
-
-- **[EEG-RLHF on PiPER](https://github.com/Intelligent-Interaction/Intelligent-Interaction/tree/main/PiPER/)** &nbsp; [Method](https://github.com/Intelligent-Interaction/lerobot_piper/blob/dev/docs/source/eeg_rlhf.mdx) · [Code](https://github.com/Intelligent-Interaction/lerobot_piper)<br>
-  Brain signals help train a reward model from human preferences. The robot needs no EEG input at deployment.
-
----
-
-<details>
-<summary>7 projects &nbsp; · &nbsp; 8 source repositories &nbsp; · &nbsp; 14 stars &nbsp; · &nbsp; 0 forks</summary>
-
-| Repository | Project | Stars | Forks |
-|:--|:--|--:|--:|
-| [RoboTenon](https://github.com/Intelligent-Interaction/RoboTenon) | RoboTenon | [7](https://github.com/Intelligent-Interaction/RoboTenon/stargazers) | [0](https://github.com/Intelligent-Interaction/RoboTenon/forks) |
-| [CausGround](https://github.com/Intelligent-Interaction/CausGround) | CausGround | [5](https://github.com/Intelligent-Interaction/CausGround/stargazers) | [0](https://github.com/Intelligent-Interaction/CausGround/forks) |
-| [HEPTA](https://github.com/Intelligent-Interaction/HEPTA) | HEPTA | [0](https://github.com/Intelligent-Interaction/HEPTA/stargazers) | [0](https://github.com/Intelligent-Interaction/HEPTA/forks) |
-| [SWITCH-website](https://github.com/Intelligent-Interaction/SWITCH-website) | SWITCH | [0](https://github.com/Intelligent-Interaction/SWITCH-website/stargazers) | [0](https://github.com/Intelligent-Interaction/SWITCH-website/forks) |
-| [SWITCH-Diamond](https://github.com/Intelligent-Interaction/SWITCH-Diamond) | SWITCH | [0](https://github.com/Intelligent-Interaction/SWITCH-Diamond/stargazers) | [0](https://github.com/Intelligent-Interaction/SWITCH-Diamond/forks) |
-| [MOST-vla](https://github.com/Intelligent-Interaction/MOST-vla) | MOST | [1](https://github.com/Intelligent-Interaction/MOST-vla/stargazers) | [0](https://github.com/Intelligent-Interaction/MOST-vla/forks) |
-| [MOST-RoboCasa](https://github.com/Intelligent-Interaction/MOST-RoboCasa) | MOST | [1](https://github.com/Intelligent-Interaction/MOST-RoboCasa/stargazers) | [0](https://github.com/Intelligent-Interaction/MOST-RoboCasa/forks) |
-| [lerobot_piper](https://github.com/Intelligent-Interaction/lerobot_piper) | PiPER | [0](https://github.com/Intelligent-Interaction/lerobot_piper/stargazers) | [0](https://github.com/Intelligent-Interaction/lerobot_piper/forks) |
-
-These totals cover the source repositories listed above. The flagship repository and external projects have separate GitHub counts.
-
-</details>
+<h3 align="center"><a href="https://github.com/Intelligent-Interaction/Intelligent-Interaction">Explore the flagship repository →</a></h3>

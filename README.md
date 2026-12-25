@@ -46,13 +46,13 @@ git clone --recurse-submodules https://github.com/Intelligent-Interaction/Intell
 For a single project, clone without `--recurse-submodules`, then initialize the folders you need. For example, run `git submodule update --init -- MOST/policy MOST/simulator` from the repository root.
 
 <details>
-<summary>7 projects &nbsp; · &nbsp; 8 source repositories &nbsp; · &nbsp; 14 stars &nbsp; · &nbsp; 0 forks</summary>
+<summary>7 projects &nbsp; · &nbsp; 8 source repositories &nbsp; · &nbsp; 15 stars &nbsp; · &nbsp; 0 forks</summary>
 
 | Repository | Project | Stars | Forks |
 |:--|:--|--:|--:|
 | [RoboTenon](https://github.com/Intelligent-Interaction/RoboTenon) | RoboTenon | [7](https://github.com/Intelligent-Interaction/RoboTenon/stargazers) | [0](https://github.com/Intelligent-Interaction/RoboTenon/forks) |
 | [CausGround](https://github.com/Intelligent-Interaction/CausGround) | CausGround | [5](https://github.com/Intelligent-Interaction/CausGround/stargazers) | [0](https://github.com/Intelligent-Interaction/CausGround/forks) |
-| [HEPTA](https://github.com/Intelligent-Interaction/HEPTA) | HEPTA | [0](https://github.com/Intelligent-Interaction/HEPTA/stargazers) | [0](https://github.com/Intelligent-Interaction/HEPTA/forks) |
+| [HEPTA](https://github.com/Intelligent-Interaction/HEPTA) | HEPTA | [1](https://github.com/Intelligent-Interaction/HEPTA/stargazers) | [0](https://github.com/Intelligent-Interaction/HEPTA/forks) |
 | [SWITCH-website](https://github.com/Intelligent-Interaction/SWITCH-website) | SWITCH | [0](https://github.com/Intelligent-Interaction/SWITCH-website/stargazers) | [0](https://github.com/Intelligent-Interaction/SWITCH-website/forks) |
 | [SWITCH-Diamond](https://github.com/Intelligent-Interaction/SWITCH-Diamond) | SWITCH | [0](https://github.com/Intelligent-Interaction/SWITCH-Diamond/stargazers) | [0](https://github.com/Intelligent-Interaction/SWITCH-Diamond/forks) |
 | [MOST-vla](https://github.com/Intelligent-Interaction/MOST-vla) | MOST | [1](https://github.com/Intelligent-Interaction/MOST-vla/stargazers) | [0](https://github.com/Intelligent-Interaction/MOST-vla/forks) |
