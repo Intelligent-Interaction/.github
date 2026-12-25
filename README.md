@@ -35,7 +35,7 @@
 
 ### Get the code
 
-Clone the index with all project repositories.
+Clone the index with all organization-hosted project repositories. Each externally hosted project links to its source.
 
 ```bash
 git clone --recurse-submodules https://github.com/Intelligent-Interaction/.github.git intelligent-interaction
