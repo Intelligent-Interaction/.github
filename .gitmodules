@@ -1,0 +1,24 @@
+[submodule "HEPTA/website"]
+	path = HEPTA/website
+	url = https://github.com/Intelligent-Interaction/HEPTA.git
+[submodule "SWITCH/website"]
+	path = SWITCH/website
+	url = https://github.com/Intelligent-Interaction/SWITCH-website.git
+[submodule "SWITCH/diamond"]
+	path = SWITCH/diamond
+	url = https://github.com/Intelligent-Interaction/SWITCH-Diamond.git
+[submodule "CausGround/code"]
+	path = CausGround/code
+	url = https://github.com/Intelligent-Interaction/CausGround.git
+[submodule "MOST/policy"]
+	path = MOST/policy
+	url = https://github.com/Intelligent-Interaction/MOST-vla.git
+[submodule "MOST/simulator"]
+	path = MOST/simulator
+	url = https://github.com/Intelligent-Interaction/MOST-RoboCasa.git
+[submodule "RoboTenon/code"]
+	path = RoboTenon/code
+	url = https://github.com/Intelligent-Interaction/RoboTenon.git
+[submodule "PiPER/code"]
+	path = PiPER/code
+	url = https://github.com/Intelligent-Interaction/lerobot_piper.git
