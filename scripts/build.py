@@ -11,6 +11,7 @@ from urllib.parse import quote
 from urllib.error import HTTPError, URLError
 
 from catalog import WORKS
+from discovery import discover
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / "scripts/snapshot.json"
@@ -58,10 +59,7 @@ def refresh(previous):
                 raise
             info = dict(branch=branch, sha=tip["sha"], stars=r["stargazers_count"], forks=r["forks_count"])
             if n not in curated():
-                # Never place arbitrary HTML, mentions, or Markdown from repository metadata into the profile.
-                desc = " ".join((r.get("description") or "").split())
-                desc = re.sub(r"[^\w .,()–—+/-]", " ", desc).strip()[:150]
-                info["summary"] = desc or (r.get("language") or "Research") + " repository maintained by Intelligent Interaction."
+                info.update(discover(r, tip["sha"], previous.get(n, {}), fetch))
             data[n] = info
         if len(rows) < 100:
             break
@@ -87,9 +85,16 @@ def projects(data):
         if any(type(info[k]) is not int or info[k] < 0 for k in ("stars", "forks")):
             raise ValueError("Invalid statistics")
         if n not in names:
-            works["Other/" + n] = dict(area="More projects", title=n, summary=info["summary"],
+            papers = info.get("papers", [])
+            events = list(papers)
+            if info.get("release"):
+                events.append(info["release"])
+            refs = {p["label"]: p["url"] for p in events}
+            works["Other/" + n] = dict(
+                area=info.get("area", "More projects"), title=n, summary=info["summary"],
                 intro=info["summary"], repos={n: ("code", "Source", "Project files and documentation.")},
-                links={}, guide=f"See the [repository]({HOME}/{n}) for usage and release information.", related="")
+                links=refs, events=events, tagline=info.get("tagline"),
+                guide=f"See the [repository]({HOME}/{n}) for usage and release information.", related="")
     return works
 
 
@@ -118,7 +123,7 @@ def banner(src):
     return f'<img src="{src}" width="100%" alt="Intelligent Interaction in Dynamics — Grounding, Experience, Adaptation" />'
 
 
-def organization_profile():
+def organization_profile(works):
     areas = " &nbsp; · &nbsp; ".join(area.replace("&", "&amp;") for area in QUESTIONS)
     return "\n".join([
         MARK, "",
@@ -126,30 +131,58 @@ def organization_profile():
         f'<p align="center">{VISION}</p>', "",
         f'<p align="center"><strong>{areas}</strong></p>', "",
         f'<h3 align="center"><a href="{HUB}">Explore the flagship repository →</a></h3>', "",
-    ])
+    ] + timeline(works, profile=True))
 
 
 # Use arXiv v1 dates, the publication month listed by the venue, or a
 # documented project milestone. Repository creation dates can be misleading.
 RELEASES = [
-    ("2026-12-25", "HEPTA", "Week 01 project site", WORKS["HEPTA"]["links"]["Project"]),
-    ("2026-12-17", "A2-JEPA", "arXiv preprint", WORKS["A2-JEPA"]["links"]["Paper"]),
-    ("2026-12-09", "SWITCH", "Diamond curation protocol", f"{HOME}/SWITCH-Diamond/commit/a41224f347367322ad2b6034bfaef208600d983d"),
-    ("2026-11-19", "RoboTenon", "First public code release", f"{HOME}/RoboTenon/commit/21ca7d24242132fd4462aca51c287f8d52013d10"),
-    ("2026-10-31", "MOST", "arXiv preprint", WORKS["MOST"]["links"]["Paper"]),
-    ("2026-10-21", "CausGround", "arXiv preprint", WORKS["CausGround"]["links"]["Paper"]),
-    ("2026-10", "SWITCH", "Findings of EMNLP 2026", WORKS["SWITCH"]["links"]["Paper"]),
-    ("2026-09-29", "PiPER", "EEG-RLHF integration", f"{HOME}/lerobot_piper/commit/0e07fd96f874aad5ec273c464d868de66960c2ef"),
-    ("2025-11-20", "SWITCH", "arXiv preprint", "https://arxiv.org/abs/2511.17649"),
+    ("2026-12-25", "HEPTA", "Week 01 project site", WORKS["HEPTA"]["links"]["Project"],
+     "Can a robot remember Monday’s request on Friday?"),
+    ("2026-12-17", "A2-JEPA", "arXiv preprint", WORKS["A2-JEPA"]["links"]["Paper"],
+     "What would change if the robot took a different action?"),
+    ("2026-12-09", "SWITCH", "Diamond curation protocol", f"{HOME}/SWITCH-Diamond/commit/a41224f347367322ad2b6034bfaef208600d983d",
+     "Which questions best reveal where models struggle with everyday devices?"),
+    ("2026-11-19", "RoboTenon", "First public code release", f"{HOME}/RoboTenon/commit/21ca7d24242132fd4462aca51c287f8d52013d10",
+     "Swap the planner. Keep the task and the test the same."),
+    ("2026-10-31", "MOST", "arXiv preprint", WORKS["MOST"]["links"]["Paper"],
+     "Can a robot track an object after it leaves the camera’s view?"),
+    ("2026-10-21", "CausGround", "arXiv preprint", WORKS["CausGround"]["links"]["Paper"],
+     "Learn what an action requires and what it changes."),
+    ("2026-10", "SWITCH", "Findings of EMNLP 2026", WORKS["SWITCH"]["links"]["Paper"],
+     "The button was pressed. Did the device respond?"),
+    ("2026-09-29", "PiPER", "EEG-RLHF integration", f"{HOME}/lerobot_piper/commit/0e07fd96f874aad5ec273c464d868de66960c2ef",
+     "Can brain signals teach a robot what people prefer?"),
+    ("2025-11-20", "SWITCH", "arXiv preprint", "https://arxiv.org/abs/2511.17649",
+     "Which control will get the device to do what we want?"),
 ]
 
 
-def timeline(works):
+def tagline(work, event):
+    text = work.get("tagline") or event.get("title") or work["summary"]
+    if len(text) > 98:
+        text = text[:96].rsplit(" ", 1)[0].rstrip(".,") + "…"
+    return text
+
+
+def timeline(works, profile=False):
+    root = HUB + "/tree/main/" if profile else "./"
     lines = ["## Release timeline", "", "| Date | Project | Milestone |", "|:--|:--|:--|"]
-    for date, folder, label, url in sorted(RELEASES, reverse=True):
+    milestones = list(RELEASES)
+    seen = {url.rstrip("/").lower() for _, _, _, url, _ in milestones}
+    for folder, work in works.items():
+        for event in work.get("events", []):
+            url = event["url"]
+            key = url.rstrip("/").lower()
+            if key not in seen:
+                milestones.append((event["date"], folder, event["label"], url, tagline(work, event)))
+                seen.add(key)
+    for date, folder, label, url, slogan in sorted(milestones, reverse=True):
         work = works[folder]
         name = work.get("display", work.get("title", folder))
-        lines.append(f"| {date} | **[{name}](./{folder}/)** | [{label}]({url}) |")
+        if label == "Diamond curation protocol":
+            name = "SWITCH Diamond"
+        lines.append(f'| {date} | **[{name}]({root}{folder}/)** | [{slogan}]({url} "{label}") |')
     return lines + [""]
 
 
@@ -189,7 +222,7 @@ def overview(data, works):
 
 def generate(data):
     works = projects(data)
-    files = {"README.md": overview(data, works), "profile/README.md": organization_profile()}
+    files = {"README.md": overview(data, works), "profile/README.md": organization_profile(works)}
     modules, pins = [], {}
     for folder,w in works.items():
         back = "../" * len(folder.split("/"))
