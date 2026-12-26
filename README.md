@@ -8,15 +8,15 @@
 
 | Date | Project | Milestone |
 |:--|:--|:--|
-| 2026-12-25 | **[HEPTA](./HEPTA/)** | [Week 01 project site](https://intelligent-interaction.github.io/HEPTA/) |
-| 2026-12-17 | **[A²-JEPA](./A2-JEPA/)** | [arXiv preprint](https://arxiv.org/abs/2612.28528) |
-| 2026-12-09 | **[SWITCH](./SWITCH/)** | [Diamond curation protocol](https://github.com/Intelligent-Interaction/SWITCH-Diamond/commit/a41224f347367322ad2b6034bfaef208600d983d) |
-| 2026-11-19 | **[RoboTenon](./RoboTenon/)** | [First public code release](https://github.com/Intelligent-Interaction/RoboTenon/commit/21ca7d24242132fd4462aca51c287f8d52013d10) |
-| 2026-10-31 | **[MOST](./MOST/)** | [arXiv preprint](https://arxiv.org/abs/2611.00734) |
-| 2026-10-21 | **[CausGround](./CausGround/)** | [arXiv preprint](https://arxiv.org/abs/2610.29702) |
-| 2026-10 | **[SWITCH](./SWITCH/)** | [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1127/) |
-| 2026-09-29 | **[EEG-RLHF on PiPER](./PiPER/)** | [EEG-RLHF integration](https://github.com/Intelligent-Interaction/lerobot_piper/commit/0e07fd96f874aad5ec273c464d868de66960c2ef) |
-| 2025-11-20 | **[SWITCH](./SWITCH/)** | [arXiv preprint](https://arxiv.org/abs/2511.17649) |
+| 2026-12-25 | **[HEPTA](./HEPTA/)** | [Can a robot remember Monday’s request on Friday?](https://intelligent-interaction.github.io/HEPTA/ "Week 01 project site") |
+| 2026-12-17 | **[A²-JEPA](./A2-JEPA/)** | [What would change if the robot took a different action?](https://arxiv.org/abs/2612.28528 "arXiv preprint") |
+| 2026-12-09 | **[SWITCH Diamond](./SWITCH/)** | [Which questions best reveal where models struggle with everyday devices?](https://github.com/Intelligent-Interaction/SWITCH-Diamond/commit/a41224f347367322ad2b6034bfaef208600d983d "Diamond curation protocol") |
+| 2026-11-19 | **[RoboTenon](./RoboTenon/)** | [Swap the planner. Keep the task and the test the same.](https://github.com/Intelligent-Interaction/RoboTenon/commit/21ca7d24242132fd4462aca51c287f8d52013d10 "First public code release") |
+| 2026-10-31 | **[MOST](./MOST/)** | [Can a robot track an object after it leaves the camera’s view?](https://arxiv.org/abs/2611.00734 "arXiv preprint") |
+| 2026-10-21 | **[CausGround](./CausGround/)** | [Learn what an action requires and what it changes.](https://arxiv.org/abs/2610.29702 "arXiv preprint") |
+| 2026-10 | **[SWITCH](./SWITCH/)** | [The button was pressed. Did the device respond?](https://aclanthology.org/2026.findings-emnlp.1127/ "Findings of EMNLP 2026") |
+| 2026-09-29 | **[EEG-RLHF on PiPER](./PiPER/)** | [Can brain signals teach a robot what people prefer?](https://github.com/Intelligent-Interaction/lerobot_piper/commit/0e07fd96f874aad5ec273c464d868de66960c2ef "EEG-RLHF integration") |
+| 2025-11-20 | **[SWITCH](./SWITCH/)** | [Which control will get the device to do what we want?](https://arxiv.org/abs/2511.17649 "arXiv preprint") |
 
 ## Lifelong Agents
 
