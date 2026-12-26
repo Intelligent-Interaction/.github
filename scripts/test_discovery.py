@@ -49,8 +49,8 @@ class TestDiscovery(unittest.TestCase):
         profile = files["profile/README.md"]
         self.assertIn(build.HUB + "/tree/main/Other/Orchid/", profile)
         self.assertNotIn("](./", profile)
-        self.assertIn("Orchid World Model", timeline)
-        self.assertIn("Orchid World Model", profile)
+        self.assertIn("Can an agent predict the consequences of its actions?", timeline)
+        self.assertIn("Can an agent predict the consequences of its actions?", profile)
         self.assertNotIn("### Get the code", profile)
         self.assertNotIn("Other/.github/code", pins)
         self.assertNotIn("Other/" + build.ORG + "/code", pins)
@@ -63,6 +63,14 @@ class TestDiscovery(unittest.TestCase):
             files, _ = build.generate(build.refresh({}))
         for key in ("profile/README.md", "README.md"):
             self.assertIn('[How do actions change a scene?](https://arxiv.org/abs/2401.12345 "arXiv preprint")', files[key])
+
+    def test_motivation_without_an_explicit_slogan(self):
+        repo = source(description="Official implementation of Orchid")
+        self.assertIn("past experience", d.motivation(repo, "", "Orchid Memory", d.WORLD))
+        self.assertEqual(d.motivation(repo, "How do we remember objects?", "", d.WORLD),
+                         "How do we remember objects?")
+        self.assertEqual(d.motivation(repo, "Slogan: One robot. Many tasks.", "", d.AGENTS),
+                         "One robot. Many tasks.")
 
     def test_topics_and_signals(self):
         self.assertEqual(d.classify(source(topics=["lifelong-agents"]), "Memory", ""), d.AGENTS)

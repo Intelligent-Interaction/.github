@@ -48,7 +48,7 @@ The organization profile and flagship show the same dated milestones. Project na
 <!-- Slogan: What changes when a robot tries a different action? -->
 ```
 
-A line beginning with **Motivation:** or **Slogan:** works too. Otherwise the index uses a short GitHub About description, the verified paper title or the project summary. It never invents a result.
+A line beginning with **Motivation:** or **Slogan:** works too. Otherwise the index looks for a short question in the introduction or a concise action statement in GitHub About. If neither is present, it selects a research question by topic. Unclassified work without a matching question falls back to a title or summary.
 
 ## Timeline sources
 

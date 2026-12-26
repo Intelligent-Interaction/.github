@@ -230,6 +230,39 @@ def first_release(fetch, base):
         return dict(date=valid_date(release["published_at"][:10]), label="GitHub release", url=url)
 
 
+def motivation(repo, text, title, area):
+    """Use author copy first. Otherwise pose a question without claiming results."""
+    front = STOP.split(text[:4500], 1)[0]
+    line = re.search(r"(?im)^[ \t]*(?:<!--[ \t]*)?(?:motivation|slogan|tagline)[ \t]*[:：][ \t]*([^\n]+?)(?:[ \t]*-->)?[ \t]*$", front)
+    if line and clean(line[1]):
+        return clean(line[1])
+    description = clean(repo.get("description") or "")
+    for sentence in [description] + front.splitlines():
+        phrase = clean(sentence)
+        if 15 <= len(phrase) <= 98 and phrase.endswith(("?", "？")):
+            return phrase
+    if re.match(r"(?i)^(learn|build|teach|make|turn|give|let|remember|test|explore|predict|plan|understand|discover)\b", description):
+        return description
+    topic = re.sub(r"[\W_]+", " ", (title + " " + description).lower())
+    prompts = [
+        (r"\beeg\b|脑电", "What can brain signals tell a robot about human intent?"),
+        (r"\bcausal\b|因果", "How can past interactions reveal what causes an outcome?"),
+        (r"\bmemory\b|\bmemories\b|记忆", "Which parts of past experience will matter for the next decision?"),
+        (r"\bworld models?\b|\bjepa\b|世界模型", "Can an agent predict the consequences of its actions?"),
+        (r"\bbenchmarks?\b|\bbench\b|基准|评测", "Which tasks reveal the limits of today’s agents?"),
+        (r"\bgraphs?\b|图谱", "How can connections between facts guide the next action?"),
+        (r"\bplanning\b|规划", "How should a plan change when the world changes?"),
+    ]
+    for pattern, question in prompts:
+        if re.search(pattern, topic):
+            return question
+    return {
+        AGENTS: "How can agents learn from experience across tasks?",
+        WORLD: "What must a model remember to anticipate what comes next?",
+        HUMAN: "How can people and AI learn from each other?",
+    }.get(area, title or description or f"Explore {repo['name']}.")
+
+
 def discover(repo, sha, old, fetch):
     name = repo["name"]
     base = "repos/" + repo["owner"]["login"] + "/" + name
@@ -262,17 +295,13 @@ def discover(repo, sha, old, fetch):
         paper_title = papers[0]["title"] if papers else ""
         area = classify(repo, paper_title or title, clean(STOP.split(text, 1)[0][:2000]))
         result = dict(area=area, summary=about or paper_title or fallback, papers=papers)
-        # An optional short line in the source README overrides automatic copy.
-        line = re.search(r"(?im)^\s*(?:<!--\s*)?(?:motivation|slogan|tagline)\s*[:：]\s*([^\n]+?)(?:\s*-->)?\s*$", text[:4500])
-        if line and clean(line[1]):
-            result["tagline"] = clean(line[1])
-        elif about and len(about) <= 98:
-            result["tagline"] = about
+        result["tagline"] = motivation(repo, text, paper_title or title, area)
         if area == PENDING:
             print(f"{name}: no confident research area, check GitHub topics")
     except ERRORS as exc:
         print(f"{name}: metadata unavailable ({type(exc).__name__}), retry next refresh")
         result = dict(summary=fallback, area=classify(repo, "", ""))
+        result["tagline"] = motivation(repo, "", "", result["area"])
         result.update(saved)
     if saved.get("release"):
         result["release"] = saved["release"]
